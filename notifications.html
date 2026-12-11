@@ -84,6 +84,7 @@
             border: 1px solid rgba(94, 84, 142, 0.12);
             font-family: 'Poppins', sans-serif;
         }
+
         #yt-notif-popup .notif-header {
             padding: 14px 18px 12px;
             border-bottom: 1px solid rgba(35, 25, 66, 0.1);
@@ -96,18 +97,26 @@
             background: #f7f1f6;
             z-index: 1;
         }
+
         #yt-notif-popup .notif-header h3 {
             margin: 0;
             font-size: 18px;
             font-weight: 700;
             color: #231942;
         }
+
         #yt-notif-popup .notif-sub {
             font-size: 12px;
             font-weight: 600;
             color: #5E548E;
         }
-        #yt-notif-popup a { text-decoration: none; color: inherit; display: block; }
+
+        #yt-notif-popup a {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
         #yt-notif-popup .notif-item {
             width: 100%;
             display: flex;
@@ -119,7 +128,11 @@
             transition: background 0.2s ease;
             box-sizing: border-box;
         }
-        #yt-notif-popup .notif-item:hover { background: rgba(224, 177, 203, 0.28); }
+
+        #yt-notif-popup .notif-item:hover {
+            background: rgba(224, 177, 203, 0.28);
+        }
+
         #yt-notif-popup .logo-container-notification {
             width: 48px;
             height: 48px;
@@ -129,15 +142,18 @@
             overflow: hidden;
             background: #fff;
         }
+
         #yt-notif-popup .logo-container-notification img {
             width: 100%;
             height: 100%;
             object-fit: cover;
         }
+
         #yt-notif-popup .text-butanganan {
             flex: 1;
             min-width: 0;
         }
+
         #yt-notif-popup .notif-title {
             font-size: 13px;
             font-weight: 600;
@@ -149,6 +165,7 @@
             -webkit-box-orient: vertical;
             overflow: hidden;
         }
+
         #yt-notif-popup .notif-time {
             display: inline-flex;
             align-items: center;
@@ -158,6 +175,7 @@
             font-weight: 700;
             margin: 0;
         }
+
         #yt-notif-popup .notif-live-dot {
             width: 7px;
             height: 7px;
@@ -166,10 +184,21 @@
             display: inline-block;
             animation: notifPulse 1.5s infinite;
         }
+
         @keyframes notifPulse {
-            0%, 100% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.35; transform: scale(0.7); }
+
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.35;
+                transform: scale(0.7);
+            }
         }
+
         #yt-notif-popup .notif-thumb {
             width: 88px;
             height: 56px;
@@ -178,17 +207,35 @@
             object-fit: cover;
             display: block;
         }
+
         @media (max-width: 600px) {
             #yt-notif-popup {
                 width: min(420px, calc(100vw - 20px));
                 max-height: 65vh;
             }
-            #yt-notif-popup .notif-item { padding: 12px 14px; gap: 10px; }
-            #yt-notif-popup .notif-thumb { width: 72px; height: 48px; min-width: 72px; }
+
+            #yt-notif-popup .notif-item {
+                padding: 12px 14px;
+                gap: 10px;
+            }
+
+            #yt-notif-popup .notif-thumb {
+                width: 72px;
+                height: 48px;
+                min-width: 72px;
+            }
         }
+
         @keyframes slideDown {
-            from { opacity: 0; transform: translateY(-10px); }
-            to   { opacity: 1; transform: translateY(0); }
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
     </style>
 </div>
