@@ -480,10 +480,22 @@ a {
 }
 
 @keyframes scrollDot {
-    0% { transform: translateY(0); opacity: 1; }
-    70% { transform: translateY(16px); opacity: 0; }
-    100% { transform: translateY(0); opacity: 0; }
+    0% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+
+    70% {
+        transform: translateY(16px);
+        opacity: 0;
+    }
+
+    100% {
+        transform: translateY(0);
+        opacity: 0;
+    }
 }
+
 /* ============================================
    CONTENT SECTIONS
    ============================================ */
@@ -687,8 +699,17 @@ a {
 }
 
 @keyframes livePulse {
-    0%, 100% { opacity: 1; transform: scale(1); }
-    50% { opacity: 0.35; transform: scale(0.7); }
+
+    0%,
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.35;
+        transform: scale(0.7);
+    }
 }
 
 .showcase-body {
@@ -770,7 +791,7 @@ a {
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(90deg, rgba(35,25,66,0.05) 0%, rgba(35,25,66,0.35) 100%);
+    background: linear-gradient(90deg, rgba(35, 25, 66, 0.05) 0%, rgba(35, 25, 66, 0.35) 100%);
 }
 
 .event-panel-body {
@@ -809,6 +830,7 @@ a {
     margin: 0;
     max-width: 520px;
 }
+
 /* ============================================
    DEVELOPERS / CONTACT
    ============================================ */
@@ -930,14 +952,32 @@ a {
 }
 
 /* Staggered animation on load */
-.card:nth-child(1) { animation: cardFadeIn 0.6s ease-out 0.1s both; }
-.card:nth-child(2) { animation: cardFadeIn 0.6s ease-out 0.2s both; }
-.card:nth-child(3) { animation: cardFadeIn 0.6s ease-out 0.3s both; }
-.card:nth-child(4) { animation: cardFadeIn 0.6s ease-out 0.4s both; }
+.card:nth-child(1) {
+    animation: cardFadeIn 0.6s ease-out 0.1s both;
+}
+
+.card:nth-child(2) {
+    animation: cardFadeIn 0.6s ease-out 0.2s both;
+}
+
+.card:nth-child(3) {
+    animation: cardFadeIn 0.6s ease-out 0.3s both;
+}
+
+.card:nth-child(4) {
+    animation: cardFadeIn 0.6s ease-out 0.4s both;
+}
 
 @keyframes cardFadeIn {
-    from { opacity: 0; transform: translateY(30px) scale(0.96); }
-    to { opacity: 1; transform: translateY(0) scale(1); }
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
 }
 
 .card:active {
@@ -1002,32 +1042,52 @@ a {
 .logo img {
     animation: heroPop 0.9s ease-out forwards;
 }
+
 .hero-title {
     animation: fadeInUp 0.8s ease-out 0.2s both;
 }
+
 .hero-subtitle {
     animation: fadeInUp 0.8s ease-out 0.35s both;
 }
+
 .hero-description {
     animation: fadeInUp 0.8s ease-out 0.5s both;
 }
+
 .hero-actions {
     animation: fadeInUp 0.8s ease-out 0.65s both;
 }
 
 @keyframes fadeInUp {
-    from { opacity: 0; transform: translateY(28px); }
-    to { opacity: 1; transform: translateY(0); }
+    from {
+        opacity: 0;
+        transform: translateY(28px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 @keyframes heroPop {
-    0% { opacity: 0; transform: scale(0.96) translateY(18px); }
-    100% { opacity: 1; transform: scale(1) translateY(0); }
+    0% {
+        opacity: 0;
+        transform: scale(0.96) translateY(18px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
 }
+
 /* ============================================
    RESPONSIVE
    ============================================ */
 @media (max-width: 1100px) {
+
     .feature-grid,
     .showcase-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1055,7 +1115,7 @@ a {
     }
 
     .event-panel-media::after {
-        background: linear-gradient(180deg, rgba(35,25,66,0.0) 0%, rgba(35,25,66,0.25) 100%);
+        background: linear-gradient(180deg, rgba(35, 25, 66, 0.0) 0%, rgba(35, 25, 66, 0.25) 100%);
     }
 }
 
