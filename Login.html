@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="login_style.css">
+    <link rel="icon" type="image/svg+xml" href="ASSETS/Warp Logo.svg">
+
+    <title>WARP Login</title>
+</head>
+
+<body>
+    <div class="background-overlay"></div>
+
+    <div class="All">
+        <img src="ASSETS/Warp Logo.png" alt="WARP Logo" class="logo">
+
+        <div class="Login">
+            <h1>Login</h1>
+            <form action="" method="post">
+                <div class="username">
+                    <i class="fas fa-user input-icon"></i>
+                    <input type="text" id="username" placeholder="Username" required>
+                </div>
+                <br>
+                <div class="password">
+                    <i class="fas fa-lock input-icon"></i>
+                    <input type="password" id="password" placeholder="Password" required>
+                </div>
+                <br>
+                <div class="for">
+                    <a href="#">Forgot password?</a>
+                </div>
+                <br>
+                <div class="btn">
+                    <button type="button" class="btn-secondary">Create Account</button>
+                </div>
+                <br>
+                <div class="btn">
+                    <button type="submit" class="btn-primary">LOGIN</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer class="footer" id="footer">
+        <div class="footer-content">
+            <p class="copyright">Copyright © WARP 2025</p>
+
+            <div class="social-icons">
+                <a href="#" class="social-icon" aria-label="Facebook" target="_blank" rel="noopener noreferrer">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="#" class="social-icon" aria-label="Twitter" target="_blank" rel="noopener noreferrer">
+                    <i class="fab fa-twitter"></i>
+                </a>
+                <a href="#" class="social-icon" aria-label="Instagram" target="_blank" rel="noopener noreferrer">
+                    <i class="fab fa-instagram"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Scroll reveal for footer
+        const footer = document.getElementById('footer');
+
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px'
+        };
+
+        const footerObserver = new IntersectionObserver(function (entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('footer-visible');
+                }
+            });
+        }, observerOptions);
+
+        if (footer) {
+            footerObserver.observe(footer);
+        }
+
+        // Redirect to Dashboard on login submit
+        const loginForm = document.querySelector('form');
+        if (loginForm) {
+            loginForm.addEventListener('submit', function (event) {
+                event.preventDefault();
+                window.location.href = 'Dashboard.html';
+            });
+        }
+    </script>
+</body>
+
+</html>

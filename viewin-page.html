@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SEMIFINALS! FACET vs FTED - Official Highlights - DOTA 2</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="viewing-page-style.css">
+  <link rel="icon" type="image/svg+xml" href="ASSETS/Warp Logo.svg">
+</head>
+
+<body>
+  <header>
+    <div class="header-background">
+      <a href="Dashboard.html" class="brand-link" aria-label="Go to dashboard">
+        <img class="top-logo" src="ASSETS/Warp Logo.png" alt="Warp Logo">
+      </a>
+
+      <img class="browse-icon" src="ASSETS/Browse.png" alt="">
+      <a href="Dashboard.html" class="browse-link">
+        <h1 class="browse">Browse</h1>
+      </a>
+      <h1 class="profile-name">Justine Nabunturan</h1>
+
+      <!-- 🔔 Notification Icon -->
+      <i id="notif-icon" class="fa-solid fa-bell notif-icon"></i>
+
+      <div id="notif-container"></div>
+
+      <div class="profile-picture" id="profile-pic-btn">
+        <img src="ASSETS/Justine Nab 2.jpg" alt="">
+      </div>
+
+      <!-- Profile Dropdown Menu -->
+      <div class="profile-dropdown" id="profile-dropdown">
+        <a href="Login.html" class="dropdown-logout">Logout</a>
+      </div>
+
+      <script src="notifications-js.js"></script>
+    </div>
+  </header>
+  <section class="video-comment">
+    <div class="video">
+      <div class="video-player-wrap">
+        <video controls>
+          <source src="ASSETS/Video.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+      </div>
+
+      <div class="video-primary-info">
+        <p class="video-kicker">DOTA 2 • Official Highlights</p>
+        <h1 class="title">SEMIFINALS! FACET vs FTED - Official Highlights - DOTA 2</h1>
+
+        <div class="Page-profile">
+          <div class="profile-picture-small">
+            <img src="ASSETS/ACES LOGO.png" alt="FACET logo">
+          </div>
+          <div class="profile-info">
+            <h2 class="profile-name-small">Faculty of Computing Engineering And Technology</h2>
+            <p class="profile-subtext">WARP esports stream</p>
+          </div>
+
+          <div class="live-block">
+            <span class="live-dot" aria-hidden="true"></span>
+            <h4>Live Now</h4>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="comment-section">
+
+      <!-- Put this INSIDE the div you want the chat to fill.
+     Example: <div id="target" style="width:360px; height:600px;"> ... paste here ...</div>
+-->
+      <div class="twitch-chat">
+        <div class="chat-header">
+          <span class="channel-dot"></span>
+          <span class="channel-title">#channel-name</span>
+          <span class="header-right">Live · 1.2k</span>
+        </div>
+
+        <div class="chat-messages" id="chatMessages" role="log" aria-live="polite">
+          <!-- sample message -->
+          <div class="chat-line">
+            <img class="avatar" src="https://i.pravatar.cc/40?img=3" alt="avatar">
+            <div class="message-body">
+              <div class="meta">
+                <span class="badge">MOD</span>
+                <span class="username mod">CoolMod</span>
+                <span class="timestamp">13:42</span>
+              </div>
+              <div class="text">
+                Hey team! Welcome to the stream <img class="emote" src="https://twemoji.maxcdn.com/2/72x72/1f44b.png"
+                  alt="wave">
+              </div>
+            </div>
+          </div>
+
+          <div class="chat-line">
+            <img class="avatar" src="https://i.pravatar.cc/40?img=5" alt="avatar">
+            <div class="message-body">
+              <div class="meta">
+                <span class="username vip">denzell</span>
+                <span class="timestamp">13:43</span>
+              </div>
+              <div class="text">
+                PogChamp PogChamp <img class="emote" src="https://twemoji.maxcdn.com/2/72x72/1f525.png" alt="fire">
+              </div>
+            </div>
+          </div>
+
+          <!-- more messages... -->
+        </div>
+
+        <div class="chat-input">
+          <input type="text" placeholder="Send a message..." aria-label="Send a message">
+          <button class="send">Send</button>
+        </div>
+      </div>
+
+
+      <script>
+        // =====================
+        // USER SETTINGS
+        // =====================
+
+        // Change these anytime or make a settings menu later
+        let USER = {
+          name: "You",
+          avatar: "https://i.pravatar.cc/40?img=1", 
+          role: "Angkool_150"  // broadcaster | mod | vip | sub | none
+        };
+
+        // =====================
+        // SAVE / LOAD MESSAGES
+        // =====================
+
+        function loadChat() {
+          const saved = localStorage.getItem("twitchChat");
+          return saved ? JSON.parse(saved) : [];
+        }
+
+        function saveChat(messages) {
+          localStorage.setItem("twitchChat", JSON.stringify(messages));
+        }
+
+        let chatData = loadChat();
+
+
+        // =====================
+        // DOM ELEMENTS
+        // =====================
+        const input = document.querySelector('.chat-input input');
+        const sendBtn = document.querySelector('.chat-input .send');
+        const messages = document.querySelector('.chat-messages');
+
+
+        // =====================
+        // RENDER MESSAGE
+        // =====================
+
+        function renderMessage(msg) {
+          const div = document.createElement("div");
+          div.className = "chat-line";
+
+          div.innerHTML = `
+        <img class="avatar" src="${msg.avatar}" alt="avatar">
+        <div class="message-body">
+            <div class="meta">
+                ${msg.role !== "none" ? `<span class="badge">${msg.role}</span>` : ""}
+                <span class="username ${msg.role}">${msg.username}</span>
+                <span class="timestamp">${msg.time}</span>
+            </div>
+            <div class="text">${msg.text}</div>
+        </div>
+    `;
+
+          messages.appendChild(div);
+          messages.scrollTop = messages.scrollHeight;
+        }
+
+
+        // =====================
+        // SEND MESSAGE
+        // =====================
+
+        function addMessage(username, avatar, role, text) {
+          if (!text.trim()) return;
+
+          const time = new Date().toLocaleTimeString([], {
+            hour: "2-digit",
+            minute: "2-digit"
+          });
+
+          const msg = {
+            username,
+            avatar,
+            role,
+            text,
+            time
+          };
+
+          chatData.push(msg);
+          saveChat(chatData);
+          renderMessage(msg);
+        }
+
+
+        // =====================
+        // LOAD ALL SAVED MESSAGES
+        // =====================
+
+        chatData.forEach(msg => renderMessage(msg));
+
+
+        // =====================
+        // BOT REPLIES
+        // =====================
+
+        function botReply() {
+          const botMessages = [
+            "Welcome to the stream!",
+            "Don't forget to follow!",
+            "That's awesome!",
+            "I agree with that!",
+            "Let’s goooo 🔥",
+            "that was amazing",
+            "Pog champ",
+            "Great Double kill",
+            "Rampaaaageeee!!!!!!",
+            "Ceeeeeeeeeeeeeeeeeeeeeeeeeb!!!",
+            "Lakad Matataaaaaaag"
+          ];
+
+          const rand = botMessages[Math.floor(Math.random() * botMessages.length)];
+
+          addMessage(
+            "ChatBot",
+            "https://i.pravatar.cc/40?img=12",
+            "mod",
+            rand
+          );
+        }
+
+
+        // =====================
+        // INPUT HANDLERS
+        // =====================
+
+        sendBtn.addEventListener('click', () => {
+          addMessage(USER.name, USER.avatar, USER.role, input.value);
+          input.value = "";
+          setTimeout(botReply, 800); // bot replies after 0.8s
+        });
+
+        input.addEventListener('keypress', e => {
+          if (e.key === "Enter") {
+            addMessage(USER.name, USER.avatar, USER.role, input.value);
+            input.value = "";
+            setTimeout(botReply, 800);
+          }
+        });
+
+
+        // =====================
+        // OPTIONAL: CHANGE USER SETTINGS DYNAMICALLY
+        // =====================
+        //
+        // USER.name = "NewName";
+        // USER.avatar = "new-url";
+        // USER.role = "vip";
+        //
+        // You can connect these to a settings menu later.
+
+      </script>
+
+
+
+
+    </div>
+  </section>
+
+  <!-- Videos Nani nga part -->
+
+  <section class="video-section">
+
+    <!-- =================================================================================================== -->
+    <article class="video-container">
+      <div class="thumbnail-container">
+        <a href="viewin-page.html" class="thumbnail" aria-label="Watch video">
+          <img class="thumbnail-image" src="ASSETS/Dash 1.jpg" alt="Video thumbnail" width="250" height="150">
+        </a>
+      </div>
+
+      <div class="video-bottom-section">
+        <!-- Title sits on its own row -->
+        <a href="viewin-page.html" class="video-title">DOrSU Raptors vs CMU CODM || Battle Royale </a>
+
+        <!-- Channel row: icon + channel info -->
+
+
+        <div class="channel-row">
+
+          <div class="logo-container">
+            <a href="faculty-page.html">
+              <img class="channel-icon" src="ASSETS/MASTS Logo.jpg" alt="Channel logo">
+            </a>
+          </div>
+
+
+          <div class="video-details">
+            <a href="viewin-page.html" class="video-channel-name">MASTS Esports 2025 </a>
+
+            <div class="video-metadata">
+              <span class="views">12k views</span>
+              <span class="separator">•</span>
+              <span class="live-now">Live Now</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- =================================================================================================== -->
+    <article class="video-container">
+      <div class="thumbnail-container">
+        <a href="viewin-page.html" class="thumbnail" aria-label="Watch video">
+          <img class="thumbnail-image" src="ASSETS/Dota 2_21.png" alt="Video thumbnail" width="250" height="150">
+        </a>
+      </div>
+
+      <div class="video-bottom-section">
+        <!-- Title sits on its own row -->
+        <a href="viewin-page.html" class="video-title">FHSUSOCOM vs FACET || DOTA 2 || Siglakas </a>
+
+        <!-- Channel row: icon + channel info -->
+
+
+        <div class="channel-row">
+
+          <div class="logo-container">
+            <a href="faculty-page.html">
+              <img class="channel-icon" src="ASSETS/FHUSOCOM.png" alt="Channel logo">
+            </a>
+          </div>
+
+
+          <div class="video-details">
+            <a href="viewin-page.html" class="video-channel-name">LIBERALISTA </a>
+
+            <div class="video-metadata">
+              <span class="views">180 views</span>
+              <span class="separator">•</span>
+              <span class="live-now">Live Now</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- =================================================================================================== -->
+    <article class="video-container">
+      <div class="thumbnail-container">
+        <a href="viewin-page.html" class="thumbnail" aria-label="Watch video">
+          <img class="thumbnail-image" src="ASSETS/Dota 2_0.png" alt="Video thumbnail" width="250" height="150">
+        </a>
+      </div>
+
+      <div class="video-bottom-section">
+        <!-- Title sits on its own row -->
+        <a href="viewin-page.html" class="video-title">FACET vs DOrSU Banay-banay Campus || Dota 2</a>
+
+        <!-- Channel row: icon + channel info -->
+
+
+        <div class="channel-row">
+
+          <div class="logo-container">
+            <a href="faculty-page.html">
+              <img class="channel-icon" src="ASSETS/ACES LOGO.png" alt="Channel logo">
+            </a>
+          </div>
+
+
+          <div class="video-details">
+            <a href="viewin-page.html" class="video-channel-name">FACET </a>
+
+            <div class="video-metadata">
+              <span class="views">20k views</span>
+              <span class="separator">•</span>
+              <span class="live-now">Live Now</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- =================================================================================================== -->
+    <article class="video-container">
+      <div class="thumbnail-container">
+        <a href="viewin-page.html" class="thumbnail" aria-label="Watch video">
+          <img class="thumbnail-image" src="ASSETS/Dash 3.jpg" alt="Video thumbnail" width="250" height="150">
+        </a>
+      </div>
+
+      <div class="video-bottom-section">
+        <!-- Title sits on its own row -->
+        <a href="viewin-page.html" class="video-title">DOrSU Raptors vs CMU CODM || MP || Women </a>
+
+        <!-- Channel row: icon + channel info -->
+
+
+        <div class="channel-row">
+
+          <div class="logo-container">
+            <a href="faculty-page.html">
+              <img class="channel-icon" src="ASSETS/MASTS Logo.jpg" alt="Channel logo">
+            </a>
+          </div>
+
+
+          <div class="video-details">
+            <a href="viewin-page.html" class="video-channel-name">MASTS Esports 2025 </a>
+
+            <div class="video-metadata">
+              <span class="views">12k views</span>
+              <span class="separator">•</span>
+              <span class="live-now">Live Now</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- =================================================================================================== -->
+    <article class="video-container">
+      <div class="thumbnail-container">
+        <a href="viewin-page.html" class="thumbnail" aria-label="Watch video">
+          <img class="thumbnail-image" src="ASSETS/MLBB_1.png" alt="Video thumbnail" width="250" height="150">
+        </a>
+      </div>
+
+      <div class="video-bottom-section">
+        <!-- Title sits on its own row -->
+        <a href="viewin-page.html" class="video-title">FALS vs Baganga Campus || Mobile Legends || Siglakas </a>
+
+        <!-- Channel row: icon + channel info -->
+
+
+        <div class="channel-row">
+
+          <div class="logo-container">
+            <a href="faculty-page.html">
+              <img class="channel-icon" src="ASSETS/FALS.jpg" alt="Channel logo">
+            </a>
+          </div>
+
+
+          <div class="video-details">
+            <a href="viewin-page.html" class="video-channel-name">FALS </a>
+
+            <div class="video-metadata">
+              <span class="views">3.5k views</span>
+              <span class="separator">•</span>
+              <span class="live-now">Live Now</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- =================================================================================================== -->
+    <article class="video-container">
+      <div class="thumbnail-container">
+        <a href="viewin-page.html" class="thumbnail" aria-label="Watch video">
+          <img class="thumbnail-image" src="ASSETS/CODM_4.png" alt="Video thumbnail" width="250" height="150">
+        </a>
+      </div>
+
+      <div class="video-bottom-section">
+        <!-- Title sits on its own row -->
+        <a href="viewin-page.html" class="video-title">FTED || CODM BR || SEED</a>
+
+        <!-- Channel row: icon + channel info -->
+
+
+        <div class="channel-row">
+
+          <div class="logo-container">
+            <a href="faculty-page.html">
+              <img class="channel-icon" src="ASSETS/FTED.jpg" alt="Channel logo">
+            </a>
+          </div>
+
+
+          <div class="video-details">
+            <a href="viewin-page.html" class="video-channel-name">FTED </a>
+
+            <div class="video-metadata">
+              <span class="views">21k views</span>
+              <span class="separator">•</span>
+              <span class="live-now">Live Now</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- =================================================================================================== -->
+    <article class="video-container">
+      <div class="thumbnail-container">
+        <a href="viewin-page.html" class="thumbnail" aria-label="Watch video">
+          <img class="thumbnail-image" src="ASSETS/CODM_6.png" alt="Video thumbnail" width="250" height="150">
+        </a>
+      </div>
+
+      <div class="video-bottom-section">
+        <!-- Title sits on its own row -->
+        <a href="viewin-page.html" class="video-title">FNAHS || CODM BR </a>
+
+        <!-- Channel row: icon + channel info -->
+
+
+        <div class="channel-row">
+
+          <div class="logo-container">
+            <a href="faculty-page.html">
+              <img class="channel-icon" src="ASSETS/FNAHS logo.png" alt="Channel logo">
+            </a>
+          </div>
+
+
+          <div class="video-details">
+            <a href="viewin-page.html" class="video-channel-name">FNAHS </a>
+
+            <div class="video-metadata">
+              <span class="views">1.2k views</span>
+              <span class="separator">•</span>
+              <span class="live-now">Live Now</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- =================================================================================================== -->
+    <article class="video-container">
+      <div class="thumbnail-container">
+        <a href="viewin-page.html" class="thumbnail" aria-label="Watch video">
+          <img class="thumbnail-image" src="ASSETS/TEKKEN_1.png" alt="Video thumbnail" width="250" height="150">
+        </a>
+      </div>
+
+      <div class="video-bottom-section">
+        <!-- Title sits on its own row -->
+        <a href="viewin-page.html" class="video-title">FBM vs FCJE || TEKKEN || Siglakas</a>
+
+        <!-- Channel row: icon + channel info -->
+
+
+        <div class="channel-row">
+
+          <div class="logo-container">
+            <a href="faculty-page.html">
+              <img class="channel-icon" src="ASSETS/FBM.jpg" alt="Channel logo">
+            </a>
+          </div>
+
+
+          <div class="video-details">
+            <a href="viewin-page.html" class="video-channel-name">FBM </a>
+
+            <div class="video-metadata">
+              <span class="views">9k views</span>
+              <span class="separator">•</span>
+              <span class="live-now">Live Now</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+
+
+
+
+
+  </section>
+
+  <script>
+    const profilePicBtn = document.getElementById("profile-pic-btn");
+    const profileDropdown = document.getElementById("profile-dropdown");
+    if (profilePicBtn && profileDropdown) {
+      profilePicBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        profileDropdown.classList.toggle("show");
+      });
+      document.addEventListener("click", (e) => {
+        if (!profilePicBtn.contains(e.target) && !profileDropdown.contains(e.target)) {
+          profileDropdown.classList.remove("show");
+        }
+      });
+    }
+  </script>
+</body>
+
+</html>

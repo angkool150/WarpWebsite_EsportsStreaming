@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Warp - Dota 2</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="categories-style.css">
+    <link rel="icon" type="image/svg+xml" href="ASSETS/Warp Logo.svg">
+</head>
+
+<body>
+    <header>
+
+
+        <div class="header-background">
+
+            <a href="Dashboard.html" aria-label="Go to dashboard"
+                style="display:inline-flex;align-items:center;margin-right:auto;"><img class="top-logo"
+                    src="ASSETS/Warp Logo.png" alt="Warp Logo"></a>
+
+            <img class="browse-icon" src="ASSETS/Browse.png" alt="">
+            <a href="Dashboard.html">
+                <h1 class="browse">Browse</h1>
+            </a>
+            <h1 class="profile-name">Justine Nabunturan</h1>
+
+            <!-- 🔔 Notification Icon -->
+            <i id="notif-icon" class="fa-solid fa-bell notif-icon"></i>
+
+            <div id="notif-container"></div>
+
+
+            <div class="profile-picture" id="profile-pic-btn">
+                <img src="ASSETS/Justine Nab 2.jpg" alt="">
+            </div>
+
+            <!-- Profile Dropdown Menu -->
+            <div class="profile-dropdown" id="profile-dropdown">
+                <a href="login.html" class="dropdown-logout">Logout</a>
+            </div>
+
+            <script src="notifications-js.js"></script>
+        </div>
+    </header>
+
+    <section class="espots-title">
+
+        <div class="title-and-description">
+            <img src="ASSETS/Dota 2.png" alt="">
+
+            <div class="description">
+                <h1>DOTA 2</h1>
+                <h3>5M Viewers </h3>
+                <p>Dota 2 is a free-to-play, multiplayer online battle arena (MOBA) game developed by Valve, where two
+                    teams of five players compete to destroy the opposing team's main structure, the "Ancient".</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Navigation Buttons -->
+
+    <div class="category-nav">
+        <button class="nav-btn active-btn" data-target="live">Live Channels</button>
+        <button class="nav-btn " data-target="videos">Videos</button>
+        <button class="nav-btn" data-target="clips">Clips</button>
+
+
+    </div>
+
+
+    <!-- LIVE CONTENT -->
+
+    <a href="viewin-page.html">
+        <div id="live" class="content-section show">
+            <div class="videos-row">
+
+                <div class="video-card">
+                    <img class="thumbnail" src="ASSETS/Dota 2_10.png" alt="Stream Thumbnail">
+
+                    <div class="video-info">
+                        <h3 class="video-title">DOrSU || FACET vs FBM DOTA 2 || Siglakas</h3>
+
+                        <div class="channel">
+                            <img class="channel-icon" src="ASSETS/ACES LOGO.png">
+                            <span class="team-name">FACET</span>
+                            <div class="live-badge">
+                                <i class="fa-solid fa-wifi"></i> Live
+                                <p>15k views</p>
+                            </div>
+                        </div>
+
+
+                    </div>
+                </div>
+
+                <div class="video-card">
+                    <img class="thumbnail" src="ASSETS/Dota 2_6.png" alt="Stream Thumbnail">
+
+                    <div class="video-info">
+                        <h3 class="video-title">DOrSU || FNASHS vs FTED DOTA 2 || Women</h3>
+
+                        <div class="channel">
+                            <img class="channel-icon" src="ASSETS/FNAHS logo.png">
+                            <span class="team-name">FNAHS</span>
+                            <div class="live-badge">
+                                <i class="fa-solid fa-wifi"></i> Live
+                                <p>10k views</p>
+                            </div>
+                        </div>
+
+
+                    </div>
+                </div>
+
+                <div class="video-card">
+                    <img class="thumbnail" src="ASSETS/Dota 2_7.png" alt="Stream Thumbnail">
+
+                    <div class="video-info">
+                        <h3 class="video-title">DOrSU || FJCE vs FALS || DOTA 2 || Siglakas</h3>
+
+                        <div class="channel">
+                            <img class="channel-icon" src="ASSETS/FCJE.jpg">
+                            <span class="team-name">FCJE</span>
+                            <div class="live-badge">
+                                <i class="fa-solid fa-wifi"></i> Live
+                                <p>300 views</p>
+                            </div>
+                        </div>
+
+
+                    </div>
+                </div>
+
+                <div class="video-card">
+                    <img class="thumbnail" src="ASSETS/Dota 2_8.png" alt="Stream Thumbnail">
+
+                    <div class="video-info">
+                        <h3 class="video-title">DOrSU || FALS vs FJCE || DOTA 2 || Siglakas</h3>
+
+                        <div class="channel">
+                            <img class="channel-icon" src="ASSETS/FALS.jpg">
+                            <span class="team-name">FALS</span>
+                            <div class="live-badge">
+                                <i class="fa-solid fa-wifi"></i> Live
+                                <p>200 views</p>
+                            </div>
+                        </div>
+
+
+                    </div>
+                </div>
+
+                <div class="video-card">
+                    <img class="thumbnail" src="ASSETS/Dota 2_9.png" alt="Stream Thumbnail">
+
+                    <div class="video-info">
+                        <h3 class="video-title">DORSU || FTED vs FNAHS DOTA 2 || Women || Siglakas</h3>
+
+                        <div class="channel">
+                            <img class="channel-icon" src="ASSETS/FTED.jpg">
+                            <span class="team-name">FTED</span>
+                            <div class="live-badge">
+                                <i class="fa-solid fa-wifi"></i> Live
+                                <p>11k views</p>
+                            </div>
+                        </div>
+
+
+                    </div>
+                </div>
+
+                <div class="video-card">
+                    <img class="thumbnail" src="ASSETS/Dota 2_5.png" alt="Stream Thumbnail">
+
+                    <div class="video-info">
+                        <h3 class="video-title">Baganga vs Cateel- SEMIFINAL ELEMINATION || DOTA 2</h3>
+
+                        <div class="channel">
+                            <img class="channel-icon" src="ASSETS/Bagangga Logo.jpg">
+                            <span class="team-name">DOrSU - BC </span>
+                            <div class="live-badge">
+                                <i class="fa-solid fa-wifi"></i> Live
+                                <p>18.5k views</p>
+                            </div>
+                        </div>
+
+
+                    </div>
+                </div>
+
+
+                <div class="video-card">
+                    <img class="thumbnail" src="ASSETS/Dota 2_0.png" alt="Stream Thumbnail">
+
+                    <div class="video-info">
+                        <h3 class="video-title">DOrSU || FBM vs FACET || DOTA 2 || Siglakas</h3>
+
+                        <div class="channel">
+                            <img class="channel-icon" src="ASSETS/FBM.jpg">
+                            <span class="team-name">FBM</span>
+                            <div class="live-badge">
+                                <i class="fa-solid fa-wifi"></i> Live
+                                <p>8k views</p>
+                            </div>
+                        </div>
+
+
+                    </div>
+                </div>
+
+
+                <div class="video-card">
+                    <img class="thumbnail" src="ASSETS/Dota 2_20.png" alt="Stream Thumbnail">
+
+                    <div class="video-info">
+                        <h3 class="video-title">MASTS || DOrSU vs CMU DOTA 2 || Final Showdown</h3>
+
+                        <div class="channel">
+                            <img class="channel-icon" src="ASSETS/MASTS Logo.jpg">
+                            <span class="team-name">MASTS Esports</span>
+                            <div class="live-badge">
+                                <i class="fa-solid fa-wifi"></i> Live
+                                <p>4M views</p>
+                            </div>
+                        </div>
+
+
+                    </div>
+                </div>
+
+            </div> <!-- END OF videos-row -->
+        </div>
+    </a>
+
+
+
+
+    <!-- END OF live section -->
+
+
+
+
+
+    <!-- VIDEOS CONTENT -->
+    <a href="viewin-page.html">
+        <div id="videos" class="content-section">
+
+
+            <div class="videos-row">
+
+                <div class="video-card posted">
+                    <img class="thumbnail" src="ASSETS/Dota 2_11.png" alt="Video Thumbnail">
+
+                    <div class="video-info">
+                        <h3 class="video-title">SEMIFINALS! FACET vs FTED - Official Highlights - DOTA 2 || Siglakas
+                        </h3>
+
+                        <div class="channel">
+                            <img class="channel-icon" src="ASSETS/ACES LOGO.png" alt="">
+                            <span class="team-name">ACES</span>
+                            <p>25k views</p>
+                        </div>
+
+                        <div class="posted-time">
+                            <i class="fa-regular fa-clock"></i> Posted 3 hours ago
+                        </div>
+                    </div>
+                </div>
+
+                <div class="video-card posted">
+                    <img class="thumbnail" src="ASSETS/Dota 2_15.png" alt="Video Thumbnail">
+
+                    <div class="video-info">
+                        <h3 class="video-title">QUARTERFINALS! FACET vs FALS - Official Highlights - DOTA 2</h3>
+
+                        <div class="channel">
+                            <img class="channel-icon" src="ASSETS/ACES LOGO.png" alt="">
+                            <span class="team-name">ACES</span>
+                            <p>30k views</p>
+
+                        </div>
+
+                        <div class="posted-time">
+                            <i class="fa-regular fa-clock"></i> Posted 1 day ago
+                        </div>
+                    </div>
+                </div>
+
+                <div class="video-card posted">
+                    <img class="thumbnail" src="ASSETS/Dota 2_13.png" alt="Video Thumbnail">
+
+                    <div class="video-info">
+                        <h3 class="video-title">TOP-25 Best Plays of DOrSU MASTS Esports 2025 - DOTA 2</h3>
+
+                        <div class="channel">
+                            <img class="channel-icon" src="ASSETS/MASTS Logo.jpg" alt="">
+                            <span class="team-name">MASTS Esports</span>
+                            <p>80k views</p>
+                        </div>
+
+                        <div class="posted-time">
+                            <i class="fa-regular fa-clock"></i> Posted 1 day ago
+                        </div>
+                    </div>
+                </div>
+
+                <div class="video-card posted">
+                    <img class="thumbnail" src="ASSETS/Dota 2_14.png" alt="Video Thumbnail">
+
+                    <div class="video-info">
+                        <h3 class="video-title">QUARTERFINALS! FTED vs FCJE - Official Highlights - DOTA 2</h3>
+
+                        <div class="channel">
+                            <img class="channel-icon" src="ASSETS/FTED.jpg" alt="">
+                            <span class="team-name">FTED</span>
+                            <p>11k views</p>
+                        </div>
+
+                        <div class="posted-time">
+                            <i class="fa-regular fa-clock"></i> Posted 2 days ago
+                        </div>
+                    </div>
+                </div>
+
+                <div class="video-card posted">
+                    <img class="thumbnail" src="ASSETS/Dota 2_12.png" alt="Video Thumbnail">
+
+                    <div class="video-info">
+                        <h3 class="video-title">GODLIKE PUDGE - DORSU Highlights DOTA 2</h3>
+
+                        <div class="channel">
+                            <img class="channel-icon" src="ASSETS/MASTS Logo.jpg" alt="">
+                            <span class="team-name">MASTS Esports</span>
+                            <p>18k views</p>
+                        </div>
+
+                        <div class="posted-time">
+                            <i class="fa-regular fa-clock"></i> Posted 2 days ago
+                        </div>
+                    </div>
+                </div>
+
+                <div class="video-card posted">
+                    <img class="thumbnail" src="ASSETS/Dota 2_16.png" alt="Video Thumbnail">
+
+                    <div class="video-info">
+                        <h3 class="video-title">DORSU vs CMU - MASTS 2025 DOTA 2 </h3>
+
+                        <div class="channel">
+                            <img class="channel-icon" src="ASSETS/MASTS Logo.jpg" alt="">
+                            <span class="team-name">ACES</span>
+                            <p>15k views</p>
+                        </div>
+
+                        <div class="posted-time">
+                            <i class="fa-regular fa-clock"></i> Posted 3 days ago
+                        </div>
+                    </div>
+                </div>
+
+                <div class="video-card posted">
+                    <img class="thumbnail" src="ASSETS/Dota 2_17.png" alt="Video Thumbnail">
+
+                    <div class="video-info">
+                        <h3 class="video-title"> GRANDFINAL! FJCE vs FACET - HIGHLIGHTS DOTA 2</h3>
+
+                        <div class="channel">
+                            <img class="channel-icon" src="ASSETS/FCJE.jpg" alt="">
+                            <span class="team-name">FCJE</span>
+                            <p>17k views</p>
+                        </div>
+
+                        <div class="posted-time">
+                            <i class="fa-regular fa-clock"></i> Posted 3 days ago
+                        </div>
+                    </div>
+                </div>
+
+                <div class="video-card posted">
+                    <img class="thumbnail" src="ASSETS/Dota 2_19.png" alt="Video Thumbnail">
+
+                    <div class="video-info">
+                        <h3 class="video-title">FACET vs FTED - Pro player react to the best DOTA Plays </h3>
+
+                        <div class="channel">
+                            <img class="channel-icon" src="ASSETS/ACES LOGO.png" alt="">
+                            <span class="team-name">ACES</span>
+                            <p>25k views</p>
+                        </div>
+
+                        <div class="posted-time">
+                            <i class="fa-regular fa-clock"></i> Posted 4 days ago
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+
+    </a>
+    <!-- CLIPS CONTENT -->
+
+    <a href="viewin-page.html">
+        <div id="clips" class="content-section">
+
+            <div class="videos-row">
+                <div class="video-card posted">
+                    <img class="thumbnail" src="ASSETS/Dota 2_Clips_1.png" alt="Video Thumbnail">
+
+                    <div class="video-info">
+                        <h3 class="video-title">DOrSU doing it sideways</h3>
+
+                        <div class="channel">
+                            <img class="channel-icon" src="ASSETS/MASTS Logo.jpg" alt="">
+                            <span class="team-name">MASTS Esports</span>
+                            <p>5k views</p>
+                        </div>
+
+                        <div class="posted-time">
+                            <i class="fa-regular fa-clock"></i> Posted 1 hour ago
+                        </div>
+                    </div>
+                </div>
+
+                <div class="video-card posted">
+                    <img class="thumbnail" src="ASSETS/Dota 2_Clips_2.png" alt="Video Thumbnail">
+
+                    <div class="video-info">
+                        <h3 class="video-title">GO GO FACET - DOTA 2</h3>
+
+                        <div class="channel">
+                            <img class="channel-icon" src="ASSETS/ACES LOGO.png" alt="">
+                            <span class="team-name">ACES</span>
+                            <p>2k views</p>
+                        </div>
+
+                        <div class="posted-time">
+                            <i class="fa-regular fa-clock"></i> Posted 3 hours ago
+                        </div>
+                    </div>
+                </div>
+
+                <div class="video-card posted">
+                    <img class="thumbnail" src="ASSETS/Dota 2_Clips_3.png" alt="Video Thumbnail">
+
+                    <div class="video-info">
+                        <h3 class="video-title">FTED’s MEEPO Play on MId - N0tail reaction </h3>
+
+                        <div class="channel">
+                            <img class="channel-icon" src="ASSETS/FTED.jpg" alt="">
+                            <span class="team-name">FTED</span>
+                            <p>8k views</p>
+                        </div>
+
+                        <div class="posted-time">
+                            <i class="fa-regular fa-clock"></i> Posted 3 hours ago
+                        </div>
+                    </div>
+                </div>
+
+                <div class="video-card posted">
+                    <img class="thumbnail" src="ASSETS/Dota 2_Clips_4.png" alt="Video Thumbnail">
+
+                    <div class="video-info">
+                        <h3 class="video-title">SUMAILS message - MASTS 2025 </h3>
+
+                        <div class="channel">
+                            <img class="channel-icon" src="ASSETS/MASTS Logo.jpg" alt="">
+                            <span class="team-name">MASTS Esports</span>
+                            <p>3k views</p>
+                        </div>
+
+                        <div class="posted-time">
+                            <i class="fa-regular fa-clock"></i> Posted 1 day ago
+                        </div>
+                    </div>
+                </div>
+
+                <div class="video-card posted">
+                    <img class="thumbnail" src="ASSETS/Dota 2_Clips_5.png" alt="Video Thumbnail">
+
+                    <div class="video-info">
+                        <h3 class="video-title">Peak Player </h3>
+
+                        <div class="channel">
+                            <img class="channel-icon" src="ASSETS/FALS.jpg" alt="">
+                            <span class="team-name">FALS</span>
+                            <p>8k views</p>
+                        </div>
+
+                        <div class="posted-time">
+                            <i class="fa-regular fa-clock"></i> Posted 1 day ago
+                        </div>
+                    </div>
+                </div>
+
+                <div class="video-card posted">
+                    <img class="thumbnail" src="ASSETS/Dota 2_Clips_7.png" alt="Video Thumbnail">
+
+                    <div class="video-info">
+                        <h3 class="video-title">DorSU goes SIGMA - DOTA 2</h3>
+
+                        <div class="channel">
+                            <img class="channel-icon" src="ASSETS/MASTS Logo.jpg" alt="">
+                            <span class="team-name">MASTS Espots</span>
+                            <p>3.5k views</p>
+                        </div>
+
+                        <div class="posted-time">
+                            <i class="fa-regular fa-clock"></i> Posted 2 days ago
+                        </div>
+                    </div>
+                </div>
+
+                <div class="video-card posted">
+                    <img class="thumbnail" src="ASSETS/Dota 2_Clips_9.png" alt="Video Thumbnail">
+
+                    <div class="video-info">
+                        <h3 class="video-title">CMU traveling to the next game - DOTA 2 </h3>
+
+                        <div class="channel">
+                            <img class="channel-icon" src="ASSETS/MASTS Logo.jpg" alt="">
+                            <span class="team-name">MASTS Esports</span>
+                            <p>18k views</p>
+                        </div>
+
+                        <div class="posted-time">
+                            <i class="fa-regular fa-clock"></i> Posted 3 days ago
+                        </div>
+                    </div>
+                </div>
+
+                <div class="video-card posted">
+                    <img class="thumbnail" src="ASSETS/Dota 2_Clips_8.png" alt="Video Thumbnail">
+
+                    <div class="video-info">
+                        <h3 class="video-title">WHAT WOULD FCJE DO?</h3>
+
+                        <div class="channel">
+                            <img class="channel-icon" src="ASSETS/FCJE.jpg" alt="">
+                            <span class="team-name">FCJE</span>
+                            <p>367 views</p>
+                        </div>
+
+                        <div class="posted-time">
+                            <i class="fa-regular fa-clock"></i> Posted 3 days ago
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+
+    </a>
+
+
+
+
+</body>
+
+</html>
+
+<script>
+    const buttons = document.querySelectorAll(".nav-btn");
+    const sections = document.querySelectorAll(".content-section");
+
+    buttons.forEach(btn => {
+        btn.addEventListener("click", () => {
+
+            // Remove active state from all buttons
+            buttons.forEach(b => b.classList.remove("active-btn"));
+            btn.classList.add("active-btn");
+
+            // Show correct tab
+            const target = btn.getAttribute("data-target");
+            sections.forEach(section => {
+                section.classList.remove("show");
+                if (section.id === target) {
+                    section.classList.add("show");
+                }
+            });
+        });
+    });
+
+    // Profile dropdown toggle
+    const profilePicBtn = document.getElementById("profile-pic-btn");
+    const profileDropdown = document.getElementById("profile-dropdown");
+
+    profilePicBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        profileDropdown.classList.toggle("show");
+    });
+
+    // Close dropdown when clicking outside
+    document.addEventListener("click", (e) => {
+        if (!profilePicBtn.contains(e.target) && !profileDropdown.contains(e.target)) {
+            profileDropdown.classList.remove("show");
+        }
+    });
+</script>
